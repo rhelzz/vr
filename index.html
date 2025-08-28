@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Simulasi Mekah Realistis - Three.js FPS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="m-0 overflow-hidden font-sans bg-black">
+    <div id="loading" class="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-white text-lg bg-black bg-opacity-90 p-6 rounded-xl shadow-2xl backdrop-blur-sm border border-gray-700">
+        <div class="flex items-center space-x-3">
+            <div class="animate-spin rounded-full h-6 w-6 border-b-2 border-white"></div>
+            <span>Memuat Simulasi Mekah...</span>
+        </div>
+    </div>
+    
+    <div id="info" class="hidden fixed top-3 left-3 text-white bg-black bg-opacity-80 p-4 rounded-lg text-sm leading-relaxed shadow-lg backdrop-blur-sm border border-gray-600">
+        <div class="space-y-1">
+            <div class="text-yellow-400 font-semibold">🕋 Simulasi Masjidil Haram</div>
+            <div>Klik layar untuk kontrol mouse</div>
+            <div><span class="font-mono bg-gray-700 px-1 rounded">WASD</span> = Gerak | <span class="font-mono bg-gray-700 px-1 rounded">Spasi</span> = Lompat</div>
+            <div><span class="font-mono bg-gray-700 px-1 rounded">Klik Kiri</span> = Lempar Batu Jumrah</div>
+            <div class="text-green-400 text-xs">Saksikan jamaah mengelilingi Ka'bah</div>
+        </div>
+    </div>
+    
+    <div id="inventory" class="hidden fixed top-3 right-3 text-white bg-black bg-opacity-80 p-4 rounded-lg text-center shadow-lg backdrop-blur-sm border border-gray-600">
+        <div class="text-base font-semibold text-yellow-400">🪨 Batu Jumrah</div>
+        <div id="stones-display" class="my-3"></div>
+        <div class="text-xs mt-2 text-gray-300">Klik kiri untuk lempar ke Jamarat</div>
+    </div>
+    
+    <div id="crosshair" class="hidden fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-5 h-5 pointer-events-none z-50"></div>
+
+    <!-- Performance Monitor (Debug) -->
+    <div id="debug" class="hidden fixed bottom-3 left-3 text-white bg-black bg-opacity-60 p-2 rounded text-xs font-mono">
+        <div>FPS: <span id="fps">60</span></div>
+        <div>Objects: <span id="objects">0</span></div>
+        <div>Triangles: <span id="triangles">0</span></div>
+    </div>
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

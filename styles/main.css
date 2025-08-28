@@ -1,0 +1,94 @@
+body { 
+    margin: 0; 
+    overflow: hidden; 
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; 
+}
+
+canvas { 
+    display: block; 
+    image-rendering: auto;
+}
+
+.stone-icon {
+    display: inline-block;
+    width: 20px; 
+    height: 20px;
+    background: linear-gradient(135deg, #8B4513, #654321);
+    border-radius: 50%;
+    margin: 2px;
+    border: 2px solid #654321;
+    box-shadow: inset 1px 1px 2px rgba(255,255,255,0.3);
+}
+
+#crosshair {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 20px;
+    height: 20px;
+    pointer-events: none;
+    z-index: 1000;
+}
+
+#crosshair::before, 
+#crosshair::after {
+    content: '';
+    position: absolute;
+    background: rgba(255,255,255,0.9);
+    box-shadow: 0 0 2px rgba(0,0,0,0.5);
+}
+
+#crosshair::before {
+    top: 50%; 
+    left: 8px;
+    width: 4px; 
+    height: 2px;
+    transform: translateY(-50%);
+}
+
+#crosshair::after {
+    left: 50%; 
+    top: 8px;
+    height: 4px; 
+    width: 2px;
+    transform: translateX(-50%);
+}
+
+/* Performance optimizations */
+* {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Responsive improvements */
+@media (max-width: 768px) {
+    #info, #inventory {
+        font-size: 12px !important;
+        padding: 8px !important;
+    }
+    
+    .stone-icon {
+        width: 16px;
+        height: 16px;
+    }
+}
+
+/* Loading animation */
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+#loading {
+    animation: pulse 2s infinite;
+}
+
+/* Accessibility improvements */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
